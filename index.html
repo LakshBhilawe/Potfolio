@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laksh Bhilawe — Electronics & Embedded Systems Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F1F3EB;
+    --bg-panel:#E7EBDE;
+    --trace:#A8681E;
+    --trace-bright:#8C5417;
+    --text:#16241A;
+    --text-dim:#4C5C4B;
+    --text-faint:#7C8C79;
+    --line:#D2D9C6;
+    --danger:#B14A2C;
+    --radius:2px;
+    --fill-text:#FBF9F1;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Space Grotesk', sans-serif;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  .mono{font-family:'IBM Plex Mono', monospace;}
+
+  /* subtle PCB grid background */
+  .grid-bg{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:48px 48px;
+    opacity:0.35;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
+  }
+
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1040px; margin:0 auto; padding:0 28px; position:relative; z-index:1;}
+
+  /* ---------- trace spine ---------- */
+  .spine{
+    position:absolute; left:50%; top:0; bottom:0; width:2px;
+    background:repeating-linear-gradient(var(--line), var(--line) 6px, transparent 6px, transparent 12px);
+    transform:translateX(-0.5px);
+    z-index:0;
+  }
+  @media (max-width:720px){ .spine{display:none;} }
+
+  .node{
+    position:relative;
+  }
+  .node::before{
+    content:'';
+    position:absolute; left:50%; top:-6px; width:11px; height:11px;
+    border:2px solid var(--trace); border-radius:50%;
+    background:var(--bg); transform:translateX(-50%);
+    z-index:2;
+  }
+  @media (max-width:720px){ .node::before{display:none;} }
+
+  header.hero{
+    padding:120px 0 100px;
+    position:relative;
+  }
+  .eyebrow{
+    font-size:12px; letter-spacing:0.18em; text-transform:uppercase;
+    color:var(--trace); display:flex; align-items:center; gap:10px; margin-bottom:28px;
+  }
+  .eyebrow::before{content:'◇';}
+  h1{
+    font-size:clamp(38px, 6vw, 68px);
+    font-weight:700;
+    letter-spacing:-0.01em;
+    line-height:1.04;
+    max-width:820px;
+  }
+  h1 .accent{color:var(--trace-bright);}
+  .role-line{
+    margin-top:22px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:15px;
+    color:var(--text-dim);
+    letter-spacing:0.01em;
+  }
+  .role-line span{color:var(--trace-bright);}
+  .lede{
+    margin-top:26px; max-width:560px; color:var(--text-dim); font-size:16px;
+  }
+  .cta-row{
+    margin-top:44px; display:flex; gap:14px; flex-wrap:wrap;
+  }
+  .btn{
+    padding:13px 24px; font-family:'IBM Plex Mono', monospace; font-size:13px;
+    letter-spacing:0.03em; border-radius:var(--radius);
+    border:1px solid var(--trace); transition:all .18s ease;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn-fill{ background:var(--trace); color:var(--fill-text); font-weight:600; }
+  .btn-fill:hover{ background:var(--trace-bright); border-color:var(--trace-bright);}
+  .btn-line{ color:var(--text); }
+  .btn-line:hover{ border-color:var(--trace-bright); color:var(--trace-bright); }
+
+  /* section shell */
+  section{ padding:80px 0; position:relative; }
+  .sec-head{
+    display:flex; align-items:baseline; gap:16px; margin-bottom:44px;
+  }
+  .sec-num{ font-family:'IBM Plex Mono', monospace; color:var(--trace); font-size:13px; }
+  .sec-title{ font-size:clamp(24px,3.4vw,32px); font-weight:600; }
+  .sec-title .dim{ color:var(--text-faint); }
+  .rule{
+    height:1px; background:var(--line); flex:1; margin-left:6px;
+  }
+
+  /* about */
+  .about-grid{
+    display:grid; grid-template-columns: 1.1fr 0.9fr; gap:56px;
+  }
+  @media (max-width:720px){ .about-grid{grid-template-columns:1fr;} }
+  .about-grid p{ color:var(--text-dim); font-size:16px; margin-bottom:16px; max-width:520px;}
+  .spec-table{
+    font-family:'IBM Plex Mono', monospace; font-size:13px;
+    border:1px solid var(--line); border-radius:var(--radius);
+    background:var(--bg-panel);
+  }
+  .spec-row{
+    display:flex; justify-content:space-between; gap:12px;
+    padding:13px 18px; border-bottom:1px solid var(--line);
+  }
+  .spec-row:last-child{border-bottom:none;}
+  .spec-key{ color:var(--text-faint); }
+  .spec-val{ color:var(--text); text-align:right; }
+
+  /* skills as parts list */
+  .parts-list{ display:grid; grid-template-columns:repeat(2,1fr); gap:2px; background:var(--line); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;}
+  @media (max-width:640px){ .parts-list{grid-template-columns:1fr;} }
+  .part-cat{ background:var(--bg-panel); padding:24px 26px; }
+  .part-cat h4{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.12em;
+    text-transform:uppercase; color:var(--trace); margin-bottom:14px;
+  }
+  .chip-row{ display:flex; flex-wrap:wrap; gap:8px; }
+  .chip{
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px;
+    padding:6px 10px; border:1px solid var(--line); border-radius:var(--radius);
+    color:var(--text-dim);
+  }
+
+  /* projects */
+  .proj-list{ display:flex; flex-direction:column; gap:2px; }
+  .proj{
+    border:1px solid var(--line); background:var(--bg-panel); border-radius:var(--radius);
+    padding:28px 30px; position:relative;
+    display:grid; grid-template-columns: 90px 1fr; gap:22px;
+  }
+  @media (max-width:640px){ .proj{grid-template-columns:1fr; gap:10px;} }
+  .proj + .proj{ margin-top:14px; }
+  .proj-id{ font-family:'IBM Plex Mono', monospace; color:var(--trace); font-size:13px; }
+  .proj-title{ font-size:19px; font-weight:600; margin-bottom:8px; }
+  .proj-desc{ color:var(--text-dim); font-size:15px; max-width:600px; margin-bottom:14px;}
+  .pin-row{ display:flex; flex-wrap:wrap; gap:8px; }
+  .pin{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--text-faint);
+    border:1px solid var(--line); padding:4px 9px; border-radius:20px;
+  }
+
+  /* contact */
+  .contact-panel{
+    border:1px solid var(--line); background:var(--bg-panel); border-radius:var(--radius);
+    padding:44px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:32px;
+  }
+  .contact-left h3{ font-size:24px; margin-bottom:10px; max-width:380px; }
+  .contact-left p{ color:var(--text-dim); font-size:15px; max-width:380px; }
+  .contact-links{ display:flex; flex-direction:column; gap:14px; font-family:'IBM Plex Mono', monospace; font-size:14px; }
+  .contact-links a{ display:flex; align-items:center; gap:10px; color:var(--text); }
+  .contact-links a:hover{ color:var(--trace-bright); }
+  .dot{ width:6px; height:6px; border-radius:50%; background:var(--trace); }
+
+  footer{
+    padding:40px 0 60px; text-align:center; color:var(--text-faint);
+    font-family:'IBM Plex Mono', monospace; font-size:12px;
+  }
+
+  @media (prefers-reduced-motion: no-preference){
+    .reveal{ opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease; }
+    .reveal.in{ opacity:1; transform:translateY(0); }
+  }
+
+  a:focus-visible, .btn:focus-visible{ outline:2px solid var(--trace-bright); outline-offset:3px; }
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+<div class="spine"></div>
+
+<div class="wrap">
+
+  <header class="hero node">
+    <div class="eyebrow mono">SIGNAL CHAIN — ETC ENGINEER</div>
+    <h1>Laksh Bhilawe builds the <span class="accent">circuits, code & connections</span> behind embedded systems.</h1>
+    <div class="role-line">B.Tech, Electronics & Telecommunication Engineering — <span>YCCE, Nagpur</span> · Class of 2027</div>
+    <p class="lede">I work across the stack of a physical product: sensor to microcontroller to cloud. IoT systems, PCB design, and drone integration are where I spend most of my time.</p>
+    <div class="cta-row">
+      <a class="btn btn-fill" href="mailto:lbhilawe@gmail.com">Contact me →</a>
+      <a class="btn btn-line" href="#projects">View projects</a>
+    </div>
+  </header>
+
+  <section id="about" class="node reveal">
+    <div class="sec-head">
+      <span class="sec-num mono">01</span>
+      <h2 class="sec-title">About <span class="dim">/ Profile</span></h2>
+      <div class="rule"></div>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p>I'm an Electronics & Telecommunication Engineering student at YCCE, Nagpur, currently in my third year. My interest sits at the intersection of hardware and software — designing the sensor circuitry, writing the firmware, and getting the data somewhere useful.</p>
+        <p>Most of my project work has been in IoT: agriculture and health monitoring systems built on ESP8266 and NodeMCU, alongside PCB design in KiCad and simulation in PSpice. I've also worked on solid-state cooling and drone system integration, which pushed me deeper into control systems and hardware-software handoff.</p>
+        <p>I'm looking for an internship or full-time role where I can build real hardware-software systems — embedded, IoT, or firmware-focused.</p>
+      </div>
+      <div class="spec-table">
+        <div class="spec-row"><span class="spec-key">Institution</span><span class="spec-val">YCCE, Nagpur</span></div>
+        <div class="spec-row"><span class="spec-key">Degree</span><span class="spec-val">B.Tech — ETC</span></div>
+        <div class="spec-row"><span class="spec-key">Duration</span><span class="spec-val">2024 – 2027</span></div>
+        <div class="spec-row"><span class="spec-key">CGPA</span><span class="spec-val">7.7</span></div>
+        <div class="spec-row"><span class="spec-key">Location</span><span class="spec-val">Nagpur, India</span></div>
+        <div class="spec-row"><span class="spec-key">Status</span><span class="spec-val">Open to internships</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="node reveal">
+    <div class="sec-head">
+      <span class="sec-num mono">02</span>
+      <h2 class="sec-title">Skills <span class="dim">/ Parts list</span></h2>
+      <div class="rule"></div>
+    </div>
+    <div class="parts-list">
+      <div class="part-cat">
+        <h4>Languages</h4>
+        <div class="chip-row">
+          <span class="chip">C / C++</span>
+          <span class="chip">Python</span>
+          <span class="chip">Embedded C</span>
+          <span class="chip">JavaScript</span>
+          <span class="chip">SQL</span>
+        </div>
+      </div>
+      <div class="part-cat">
+        <h4>Embedded & Hardware</h4>
+        <div class="chip-row">
+          <span class="chip">Arduino</span>
+          <span class="chip">Arduino IDE</span>
+          <span class="chip">ESP8266 / NodeMCU</span>
+          <span class="chip">PCB Design</span>
+        </div>
+      </div>
+      <div class="part-cat">
+        <h4>Design & Simulation</h4>
+        <div class="chip-row">
+          <span class="chip">KiCad</span>
+          <span class="chip">PSpice</span>
+          <span class="chip">MATLAB</span>
+        </div>
+      </div>
+      <div class="part-cat">
+        <h4>Systems & Web</h4>
+        <div class="chip-row">
+          <span class="chip">IoT</span>
+          <span class="chip">Git & GitHub</span>
+          <span class="chip">HTML/CSS</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="node reveal">
+    <div class="sec-head">
+      <span class="sec-num mono">03</span>
+      <h2 class="sec-title">Projects <span class="dim">/ Build log</span></h2>
+      <div class="rule"></div>
+    </div>
+    <div class="proj-list">
+      <div class="proj">
+        <span class="proj-id mono">P.01</span>
+        <div>
+          <div class="proj-title">Smart Agriculture Monitoring System</div>
+          <div class="proj-desc">IoT-based system using ESP8266, DHT11, and soil-moisture sensors to monitor field conditions and control irrigation automatically.</div>
+          <div class="pin-row">
+            <span class="pin">ESP8266</span><span class="pin">DHT11</span><span class="pin">Soil Sensor</span><span class="pin">IoT</span>
+          </div>
+        </div>
+      </div>
+      <div class="proj">
+        <span class="proj-id mono">P.02</span>
+        <div>
+          <div class="proj-title">Smart Health Monitoring System</div>
+          <div class="proj-desc">IoT-based monitoring system for collecting and displaying health-related sensor data in real time.</div>
+          <div class="pin-row">
+            <span class="pin">NodeMCU</span><span class="pin">Sensors</span><span class="pin">IoT</span>
+          </div>
+        </div>
+      </div>
+      <div class="proj">
+        <span class="proj-id mono">P.03</span>
+        <div>
+          <div class="proj-title">Solid-State Cooling Interface</div>
+          <div class="proj-desc">Peltier-based cooling system focused on efficient, controllable solid-state temperature regulation.</div>
+          <div class="pin-row">
+            <span class="pin">Peltier Module</span><span class="pin">Control Circuit</span>
+          </div>
+        </div>
+      </div>
+      <div class="proj">
+        <span class="proj-id mono">P.04</span>
+        <div>
+          <div class="proj-title">Drone System Integration</div>
+          <div class="proj-desc">Worked with Pixhawk, ESCs, and motors, using Mission Planner for flight setup, calibration, and control.</div>
+          <div class="pin-row">
+            <span class="pin">Pixhawk</span><span class="pin">ESC</span><span class="pin">Mission Planner</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="node reveal">
+    <div class="sec-head">
+      <span class="sec-num mono">04</span>
+      <h2 class="sec-title">Contact <span class="dim">/ Get in touch</span></h2>
+      <div class="rule"></div>
+    </div>
+    <div class="contact-panel">
+      <div class="contact-left">
+        <h3>Open to internship and full-time opportunities.</h3>
+        <p>If you're hiring for embedded systems, IoT, or hardware-adjacent roles, I'd like to hear from you.</p>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:lbhilawe@gmail.com"><span class="dot"></span> lbhilawe@gmail.com</a>
+        <a href="tel:+918767232821"><span class="dot"></span> +91 87672 32821</a>
+        <a href="https://www.linkedin.com/in/laksh-bhilawe-93701334a" target="_blank" rel="noopener"><span class="dot"></span> linkedin.com/in/laksh-bhilawe</a>
+        <a href="https://github.com/LakshBhilawe" target="_blank" rel="noopener"><span class="dot"></span> github.com/LakshBhilawe</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    LAKSH BHILAWE — ETC ENGINEER — NAGPUR, INDIA
+  </footer>
+
+</div>
+
+<script>
+  const items = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.12});
+  items.forEach(i=>io.observe(i));
+</script>
+
+</body>
+</html>
